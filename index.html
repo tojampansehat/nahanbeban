@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach Diet Personal</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1e252b;
+      --muted: #67727e;
+      --line: #dce2e8;
+      --blue: #246bfe;
+      --green: #1b8f69;
+      --amber: #b76b00;
+      --red: #c93b3b;
+      --soft-blue: #e9f0ff;
+      --soft-green: #e9f7f1;
+      --soft-amber: #fff2dc;
+      --shadow: 0 12px 30px rgba(26, 36, 48, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    aside {
+      background: #111820;
+      color: #f7f9fb;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2f7bff, #18a16f);
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: #b8c3cf;
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-button {
+      border: 0;
+      border-radius: 8px;
+      color: #dfe7ef;
+      background: transparent;
+      padding: 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-button svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+    }
+
+    .nav-button.active {
+      background: #25313d;
+      color: #ffffff;
+    }
+
+    .side-note {
+      margin-top: 24px;
+      padding: 14px;
+      border: 1px solid #344352;
+      border-radius: 8px;
+      color: #c7d1dc;
+      font-size: 13px;
+    }
+
+    main {
+      padding: 28px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+      padding: 10px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .button.danger {
+      border-color: #f1c2c2;
+      color: var(--red);
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .metric {
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 30px;
+      margin-top: 8px;
+    }
+
+    .metric small {
+      color: var(--muted);
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .panel h4 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 11px;
+      color: var(--ink);
+      background: #fff;
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--soft-blue);
+      border-color: #b9ccff;
+      color: #174cb5;
+    }
+
+    .workout-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .exercise {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+      background: #fff;
+    }
+
+    .exercise b {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .exercise span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 74px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      background: var(--soft-green);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .tag.warn {
+      background: var(--soft-amber);
+      color: var(--amber);
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .week-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .week-card.active {
+      border-color: #8badff;
+      background: var(--soft-blue);
+    }
+
+    .week-card b {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .week-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 260px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 13px;
+      background: #fbfcfd;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .recommendation {
+      border-radius: 8px;
+      border: 1px solid #b9ccff;
+      background: var(--soft-blue);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .recommendation strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .checkline input {
+      width: 20px;
+      height: 20px;
+      min-height: auto;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .notice {
+      border-left: 4px solid var(--amber);
+      background: var(--soft-amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #503600;
+      margin-bottom: 16px;
+    }
+
+    .day-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .equipment-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .day-option, .equipment-option {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 10px 8px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .day-option input, .equipment-option input {
+      width: 16px;
+      height: 16px;
+      min-height: auto;
+    }
+
+    .day-option:has(input:checked), .equipment-option:has(input:checked) {
+      border-color: #8badff;
+      background: var(--soft-blue);
+      color: #174cb5;
+    }
+
+    .visual-guide {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .visual-guide img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .exercise-visual {
+      width: 96px;
+      height: 72px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f6f7f9;
+      flex: 0 0 auto;
+    }
+
+    .exercise-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 920px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+      }
+
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main {
+        padding: 18px;
+      }
+
+      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 {
+        grid-column: span 12;
+      }
+
+      .week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      nav, .form-grid, .week-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-picker, .equipment-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar h2 {
+        font-size: 24px;
+      }
+
+      .exercise, .checkline {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">DC</div>
+        <div>
+          <h1>Diet Coach</h1>
+          <p>Program personal 12 minggu</p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi utama">
+        <button class="nav-button active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-button" data-section="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Profil
+        </button>
+        <button class="nav-button" data-section="workout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg>
+          Latihan 12 Minggu
+        </button>
+        <button class="nav-button" data-section="tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-7"/></svg>
+          Tracker Berat
+        </button>
+        <button class="nav-button" data-section="checkin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Check-in Mingguan
+        </button>
+      </nav>
+
+      <div class="side-note">
+        Target awal yang waras: turun 0,5-1 kg per minggu. Kalau ada nyeri dada, sesak tidak wajar, pusing berat, atau nyeri sendi tajam, hentikan latihan dan cek tenaga medis.
+      </div>
+    </aside>
+
+    <main>
+      <section id="dashboard" class="section active">
+        <div class="topbar">
+          <div>
+            <h2>Dashboard</h2>
+            <p>Ringkasan program, target harian, dan arah rekomendasi minggu ini berdasarkan progres yang kamu catat.</p>
+          </div>
+          <div class="actions">
+            <button class="button primary" data-jump="checkin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Check-in
+            </button>
+            <button class="button" data-jump="tracker">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
+              Catat Berat
+            </button>
+          </div>
+        </div>
+
+        <div class="notice">
+          Aplikasi ini membantu disiplin dan penyesuaian program, bukan pengganti pemeriksaan medis. Dengan BMI awal tinggi, pemeriksaan tekanan darah, gula darah, kolesterol, dan keluhan lutut/punggung tetap penting.
+        </div>
+
+        <div class="grid">
+          <div class="panel metric span-3">
+            <div>
+              <span>Berat saat ini</span>
+              <strong id="metricWeight">125 kg</strong>
+            </div>
+            <small id="metricWeightNote">Mulai dari 125 kg</small>
+          </div>
+          <div class="panel metric span-3">
+            <div>
+              <span>Target kalori</span>
+              <strong id="metricCalories">2.000</strong>
+            </div>
+            <small>kkal per hari</small>
+          </div>
+          <div class="panel metric span-3">
+            <div>
+              <span>Target protein</span>
+              <strong id="metricProtein">135 g</strong>
+            </div>
+            <small>rentang aman: 120-150 g</small>
+          </div>
+          <div class="panel metric span-3">
+            <div>
+              <span>Minggu program</span>
+              <strong id="metricWeek">1</strong>
+            </div>
+            <small id="metricPhase">Fondasi teknik</small>
+          </div>
+
+          <div class="panel span-7">
+            <h3>Rencana Hari Ini</h3>
+            <div id="todayPlan" class="workout-list"></div>
+          </div>
+
+          <div class="panel span-5">
+            <h3>Rekomendasi Terbaru</h3>
+            <div id="latestRecommendation" class="recommendation"></div>
+            <h4>Fokus makan</h4>
+            <p class="small" id="nutritionFocus"></p>
+          </div>
+
+          <div class="panel span-12">
+            <h3>Grafik Berat</h3>
+            <div id="miniChart" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="topbar">
+          <div>
+            <h2>Profil</h2>
+            <p>Data ini dipakai untuk menghitung target awal dan memberi batas aman pada rekomendasi.</p>
+          </div>
+          <div class="actions">
+            <button class="button primary" id="saveProfile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+              Simpan Profil
+            </button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel span-8">
+            <h3>Data Dasar</h3>
+            <div class="form-grid">
+              <label>Nama panggilan
+                <input id="name" type="text" placeholder="Misal: Andi">
+              </label>
+              <label>Jenis kelamin
+                <select id="sex">
+                  <option value="male">Pria</option>
+                  <option value="female">Wanita</option>
+                </select>
+              </label>
+              <label>Umur
+                <input id="age" type="number" min="16" max="90">
+              </label>
+              <label>Tinggi badan (cm)
+                <input id="height" type="number" min="120" max="230">
+              </label>
+              <label>Berat awal (kg)
+                <input id="startWeight" type="number" min="40" max="250" step="0.1">
+              </label>
+              <label>Target berat 12 minggu (kg)
+                <input id="targetWeight" type="number" min="40" max="250" step="0.1">
+              </label>
+              <label>Aktivitas harian
+                <select id="activity">
+                  <option value="low">Rendah: banyak duduk</option>
+                  <option value="light">Ringan: jalan sesekali</option>
+                  <option value="moderate">Sedang: cukup aktif</option>
+                </select>
+              </label>
+              <label>Preferensi makan
+                <select id="foodStyle">
+                  <option value="indonesia">Menu Indonesia sederhana</option>
+                  <option value="warteg">Warteg / rumahan</option>
+                  <option value="highprotein">Tinggi protein praktis</option>
+                </select>
+              </label>
+              <label>Waktu latihan beban
+                <select id="trainingTime">
+                  <option value="Pagi">Pagi</option>
+                  <option value="Siang">Siang</option>
+                  <option value="Sore">Sore</option>
+                  <option value="Malam">Malam</option>
+                  <option value="Fleksibel">Fleksibel</option>
+                </select>
+              </label>
+            </div>
+
+            <h4>Hari latihan beban</h4>
+            <div class="day-picker" id="trainingDaysPicker">
+              <label class="day-option"><input type="checkbox" value="1"> Sen</label>
+              <label class="day-option"><input type="checkbox" value="2"> Sel</label>
+              <label class="day-option"><input type="checkbox" value="3"> Rab</label>
+              <label class="day-option"><input type="checkbox" value="4"> Kam</label>
+              <label class="day-option"><input type="checkbox" value="5"> Jum</label>
+              <label class="day-option"><input type="checkbox" value="6"> Sab</label>
+              <label class="day-option"><input type="checkbox" value="0"> Min</label>
+            </div>
+            <p class="small">Pilih 2-4 hari. Program akan mengurutkan latihan A/B/A sesuai hari yang kamu pilih.</p>
+
+            <h4>Alat tersedia</h4>
+            <div class="equipment-picker" id="equipmentPicker">
+              <label class="equipment-option"><input type="checkbox" id="hasDumbbells"> Dumbbell</label>
+              <label class="equipment-option"><input type="checkbox" id="hasKettlebell"> Kettlebell</label>
+              <label class="equipment-option"><input type="checkbox" id="hasBench"> Bench</label>
+              <label class="equipment-option"><input type="checkbox" id="hasBands"> Resistance band</label>
+            </div>
+            <div class="form-grid" style="margin-top:14px">
+              <label>Berat dumbbell per buah (kg)
+                <input id="dumbbellWeight" type="number" min="0" max="80" step="0.5">
+              </label>
+              <label>Berat kettlebell (kg)
+                <input id="kettlebellWeight" type="number" min="0" max="80" step="0.5">
+              </label>
+            </div>
+            <p class="small">Kalau alat berbeda, aplikasi akan mengganti gerakan dan bukan memaksa pakai gerakan di poster.</p>
+
+            <h4>Catatan cedera atau batasan</h4>
+            <textarea id="limitations" placeholder="Misal: lutut mudah nyeri, punggung bawah sensitif, tekanan darah tinggi, dll."></textarea>
+          </div>
+
+          <div class="panel span-4">
+            <h3>Perhitungan Awal</h3>
+            <div class="workout-list">
+              <div class="exercise">
+                <div><b>BMI</b><span id="profileBmi">44,3 - obesitas kelas 3</span></div>
+                <span class="tag warn">Pantau</span>
+              </div>
+              <div class="exercise">
+                <div><b>Estimasi kebutuhan</b><span id="profileTdee">2.600 kkal/hari</span></div>
+                <span class="tag">Awal</span>
+              </div>
+              <div class="exercise">
+                <div><b>Defisit awal</b><span id="profileDeficit">sekitar 500-700 kkal/hari</span></div>
+                <span class="tag">Realistis</span>
+              </div>
+              <div class="exercise">
+                <div><b>Jadwal beban</b><span id="profileTrainingDays">Rabu, Jumat, Minggu</span></div>
+                <span class="tag">Personal</span>
+              </div>
+              <div class="exercise">
+                <div><b>Alat aktif</b><span id="profileEquipment">Dumbbell, kettlebell, bench</span></div>
+                <span class="tag">Adaptif</span>
+              </div>
+              <div class="exercise">
+                <div><b>Gaya program</b><span id="profileProgramStyle">Rendah benturan, support bench</span></div>
+                <span class="tag warn">Profil</span>
+              </div>
+            </div>
+            <p class="small">Kalau kamu punya riwayat hipertensi, diabetes, nyeri dada, atau sleep apnea, jangan anggap angka aplikasi ini sebagai izin latihan berat.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workout" class="section">
+        <div class="topbar">
+          <div>
+            <h2>Jadwal Latihan 12 Minggu</h2>
+            <p id="workoutSummary">Program menyesuaikan profil, target berat, jadwal, dan alat tersedia. Fokusnya menurunkan berat badan sambil menjaga otot dan sendi.</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="workoutTabs"></div>
+
+        <div class="grid">
+          <div class="panel span-12">
+            <h3>Panduan Visual Gerakan</h3>
+            <div class="visual-guide">
+              <img src="exercise-guide.png" alt="Panduan visual latihan beban A dan B">
+            </div>
+          </div>
+          <div class="panel span-5">
+            <h3 id="weekTitle">Minggu 1</h3>
+            <p id="weekGoal" class="small"></p>
+            <h4>Progresi minggu ini</h4>
+            <div id="weekProgression" class="workout-list"></div>
+            <h4>Jadwal</h4>
+            <div id="weekSchedule" class="workout-list"></div>
+          </div>
+          <div class="panel span-7">
+            <h3>Detail Latihan A</h3>
+            <div id="workoutA" class="workout-list"></div>
+            <h3 style="margin-top:22px">Detail Latihan B</h3>
+            <div id="workoutB" class="workout-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tracker" class="section">
+        <div class="topbar">
+          <div>
+            <h2>Tracker Berat Badan</h2>
+            <p>Catat 3 kali seminggu setelah bangun tidur. Yang penting rata-rata mingguan, bukan angka satu hari.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel span-4">
+            <h3>Tambah Catatan</h3>
+            <div class="form-grid" style="grid-template-columns:1fr">
+              <label>Tanggal
+                <input id="weightDate" type="date">
+              </label>
+              <label>Berat (kg)
+                <input id="weightValue" type="number" min="40" max="250" step="0.1">
+              </label>
+              <label>Catatan singkat
+                <input id="weightNote" type="text" placeholder="Misal: habis makan asin, tidur kurang">
+              </label>
+              <button class="button primary" id="addWeight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                Tambah
+              </button>
+            </div>
+          </div>
+
+          <div class="panel span-8">
+            <h3>Grafik</h3>
+            <div id="weightChart" class="chart"></div>
+          </div>
+
+          <div class="panel span-12">
+            <h3>Riwayat</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Berat</th>
+                    <th>Perubahan</th>
+                    <th>Catatan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="weightRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="checkin" class="section">
+        <div class="topbar">
+          <div>
+            <h2>Check-in Mingguan</h2>
+            <p>Isi sekali seminggu. Aplikasi akan memberi rekomendasi penyesuaian kalori, jalan kaki, dan latihan.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel span-5">
+            <h3>Form Check-in</h3>
+            <div class="form-grid">
+              <label>Minggu ke
+                <select id="checkWeek"></select>
+              </label>
+              <label>Berat rata-rata minggu ini (kg)
+                <input id="avgWeight" type="number" min="40" max="250" step="0.1">
+              </label>
+              <label>Latihan selesai
+                <select id="workoutsDone">
+                  <option value="0">0 dari 3</option>
+                  <option value="1">1 dari 3</option>
+                  <option value="2">2 dari 3</option>
+                  <option value="3">3 dari 3</option>
+                </select>
+              </label>
+              <label>Jalan kaki selesai
+                <select id="walksDone">
+                  <option value="0">0-1 hari</option>
+                  <option value="2">2-3 hari</option>
+                  <option value="4">4-5 hari</option>
+                  <option value="6">6-7 hari</option>
+                </select>
+              </label>
+              <label>Rasa lapar
+                <select id="hunger">
+                  <option value="1">1 - rendah</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3 - sedang</option>
+                  <option value="4">4</option>
+                  <option value="5">5 - berat</option>
+                </select>
+              </label>
+              <label>Energi
+                <select id="energy">
+                  <option value="1">1 - lemas</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3 - cukup</option>
+                  <option value="4">4</option>
+                  <option value="5">5 - baik</option>
+                </select>
+              </label>
+              <label>Nyeri sendi/otot
+                <select id="pain">
+                  <option value="0">Tidak ada</option>
+                  <option value="1">Ringan</option>
+                  <option value="2">Mengganggu</option>
+                  <option value="3">Berat</option>
+                </select>
+              </label>
+              <label>Kualitas tidur
+                <select id="sleep">
+                  <option value="1">Buruk</option>
+                  <option value="2">Kurang</option>
+                  <option value="3" selected>Cukup</option>
+                  <option value="4">Baik</option>
+                  <option value="5">Sangat baik</option>
+                </select>
+              </label>
+            </div>
+            <h4>Catatan minggu ini</h4>
+            <textarea id="checkNotes" placeholder="Apa yang sulit? Makan? waktu? nyeri? lapar?"></textarea>
+            <div class="actions" style="justify-content:flex-start;margin-top:12px">
+              <button class="button primary" id="saveCheckin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                Simpan Check-in
+              </button>
+            </div>
+          </div>
+
+          <div class="panel span-7">
+            <h3>Rekomendasi Otomatis</h3>
+            <div id="checkinRecommendation" class="recommendation"></div>
+            <h3 style="margin-top:22px">Riwayat Check-in</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Minggu</th>
+                    <th>Rata-rata</th>
+                    <th>Kepatuhan</th>
+                    <th>Rekomendasi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="checkinRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dietCoachPersonal.v1";
+
+    const defaultState = {
+      profile: {
+        name: "",
+        sex: "male",
+        age: 32,
+        height: 168,
+        startWeight: 125,
+        targetWeight: 115,
+        activity: "low",
+        foodStyle: "indonesia",
+        trainingTime: "Sore",
+        trainingDays: [3, 5, 0],
+        equipment: {
+          dumbbells: true,
+          kettlebell: true,
+          bench: true,
+          bands: false,
+          dumbbellWeight: 5,
+          kettlebellWeight: 10
+        },
+        limitations: ""
+      },
+      weights: [
+        { date: new Date().toISOString().slice(0, 10), value: 125, note: "Mulai program" }
+      ],
+      checkins: [],
+      selectedWeek: 1,
+      calorieTarget: 2000,
+      proteinTarget: 135
+    };
+
+    let state = loadState();
+
+    const weekPhases = [
+      { title: "Fondasi teknik", goal: "Belajar gerakan, jangan mengejar lelah. Jalan kaki dibuat mudah diulang.", sets: "2 set", main: "2 set x 8 repetisi", accessory: "2 set x 10 repetisi", core: "2 set x 20 detik / 8 per sisi", rest: "90 detik", tempo: "normal-terkontrol", walk: "10-20 menit", finisher: "Tidak perlu finisher. Sisakan tenaga." },
+      { title: "Fondasi teknik", goal: "Tambah rasa percaya diri pada gerakan utama. Tetap sisakan tenaga.", sets: "2 set", main: "2 set x 10 repetisi", accessory: "2 set x 10-12 repetisi", core: "2 set x 25 detik / 8 per sisi", rest: "90 detik", tempo: "normal-terkontrol", walk: "15-20 menit", finisher: "Tambahkan 5 menit jalan santai setelah latihan bila masih segar." },
+      { title: "Tambah volume", goal: "Gerakan utama mulai 3 set jika teknik aman.", sets: "2-3 set", main: "3 set x 8 repetisi", accessory: "2 set x 12 repetisi", core: "2 set x 30 detik / 10 per sisi", rest: "75-90 detik", tempo: "normal-terkontrol", walk: "20-25 menit", finisher: "1 ronde ekstra sit-to-stand 8 repetisi bila lutut aman." },
+      { title: "Tambah volume", goal: "Stabilkan kebiasaan. Ini minggu evaluasi pertama yang penting.", sets: "3 set", main: "3 set x 10 repetisi", accessory: "2-3 set x 12 repetisi", core: "3 set x 30 detik / 10 per sisi", rest: "75 detik", tempo: "normal-terkontrol", walk: "20-30 menit", finisher: "Jalan 8-10 menit setelah latihan, bukan gerakan eksplosif." },
+      { title: "Repetisi naik", goal: "Tambah repetisi sebelum menambah intensitas. Beban ringan dibuat lebih menantang dengan kontrol.", sets: "3 set", main: "3 set x 10-12 repetisi", accessory: "3 set x 12 repetisi", core: "3 set x 35 detik / 10 per sisi", rest: "75 detik", tempo: "turun 2 detik", walk: "25-30 menit", finisher: "Carry kettlebell 3 x 30-40 detik bila genggaman aman." },
+      { title: "Tempo pelan", goal: "Beban tetap, tapi waktu otot bekerja ditambah. Jangan potong kalori agresif saat energi turun.", sets: "3 set", main: "3 set x 10 repetisi", accessory: "3 set x 12-15 repetisi", core: "3 set x 40 detik / 10 per sisi", rest: "75 detik", tempo: "turun 3 detik", walk: "30 menit", finisher: "2 ronde: deadlift 8 repetisi + plank 20 detik." },
+      { title: "Kapasitas kerja", goal: "Istirahat antar set sedikit lebih pendek jika napas tetap terkendali.", sets: "3 set", main: "3 set x 10-12 repetisi", accessory: "3 set x 12-15 repetisi", core: "3 set x 40 detik / 12 per sisi", rest: "60-75 detik", tempo: "turun 2 detik", walk: "30-35 menit", finisher: "Superset ringan: curl + triceps tanpa jeda panjang." },
+      { title: "Kapasitas kerja", goal: "Targetkan total jalan mendekati 150 menit per minggu.", sets: "3 set", main: "3 set x 12 repetisi", accessory: "3 set x 15 repetisi", core: "3 set x 45 detik / 12 per sisi", rest: "60 detik", tempo: "normal, rapi", walk: "35 menit", finisher: "Jalan 10 menit setelah makan pada 2 hari non-latihan." },
+      { title: "Variasi unilateral", goal: "Latihan boleh lebih padat, tapi sendi tetap prioritas.", sets: "3 set", main: "3 set x 8-10 per sisi untuk gerakan satu sisi", accessory: "3 set x 12-15 repetisi", core: "3 set x 45 detik / 12 per sisi", rest: "60-75 detik", tempo: "pause 1 detik di posisi bawah", walk: "35-40 menit", finisher: "Step-up/reverse lunge ekstra 1 set hanya bila lutut aman." },
+      { title: "Kontrol puncak", goal: "Pertahankan defisit yang terasa bisa diulang. Fokus kualitas gerak.", sets: "3 set", main: "3 set x 10-12 repetisi", accessory: "3 set x 15 repetisi", core: "3 set x 50 detik / 12 per sisi", rest: "60 detik", tempo: "turun 3 detik + pause", walk: "40 menit", finisher: "2 ronde santai: squat ke bench 10 + row 10 per sisi." },
+      { title: "Minggu tajam", goal: "Rapikan makan, tidur, dan langkah. Jangan menambah semua hal sekaligus.", sets: "3 set", main: "3 set x 12 repetisi", accessory: "3 set x 15 repetisi", core: "3 set x 50-60 detik / 12 per sisi", rest: "60 detik", tempo: "normal, minim jeda", walk: "40-45 menit", finisher: "Jalan 10-12 menit setelah latihan, jaga napas terkendali." },
+      { title: "Evaluasi dan deload", goal: "Tutup fase pertama, lihat pola yang paling berhasil, lalu rancang fase berikutnya.", sets: "2 set", main: "2 set x 8-10 repetisi", accessory: "2 set x 10-12 repetisi", core: "2 set x 30 detik / 8 per sisi", rest: "90 detik", tempo: "mudah dan bersih", walk: "45 menit", finisher: "Tidak perlu finisher. Catat evaluasi dan target fase berikutnya." }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const saved = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...saved,
+          profile: {
+            ...structuredClone(defaultState.profile),
+            ...(saved.profile || {}),
+            equipment: {
+              ...structuredClone(defaultState.profile.equipment),
+              ...((saved.profile || {}).equipment || {})
+            }
+          }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function formatKg(value) {
+      return `${Number(value).toFixed(1).replace(".0", "")} kg`;
+    }
+
+    const dayNames = {
+      1: "Senin",
+      2: "Selasa",
+      3: "Rabu",
+      4: "Kamis",
+      5: "Jumat",
+      6: "Sabtu",
+      0: "Minggu"
+    };
+
+    const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+
+    function orderedTrainingDays() {
+      const days = Array.isArray(state.profile.trainingDays) ? state.profile.trainingDays.map(Number) : [];
+      const valid = days.filter(day => dayOrder.includes(day));
+      return valid.length ? dayOrder.filter(day => valid.includes(day)) : [3, 5, 0];
+    }
+
+    function trainingDaysText() {
+      return orderedTrainingDays().map(day => dayNames[day]).join(", ");
+    }
+
+    function workoutTypeForDay(day) {
+      const days = orderedTrainingDays();
+      const index = days.indexOf(Number(day));
+      if (index === -1) return null;
+      return index % 2 === 0 ? "A" : "B";
+    }
+
+    function targetLossKg() {
+      return Math.max(0, Number((state.profile.startWeight - state.profile.targetWeight).toFixed(1)));
+    }
+
+    function personalizedCalorieTarget() {
+      const tdee = estimateTdee();
+      const weeklyTarget = targetLossKg() / 12;
+      let deficit = 600;
+      if (weeklyTarget > 0.9) deficit = 750;
+      if (weeklyTarget < 0.4) deficit = 450;
+      const floor = state.profile.sex === "female" ? 1500 : 1700;
+      return Math.max(floor, Math.min(2300, Math.round((tdee - deficit) / 50) * 50));
+    }
+
+    function personalizedProteinTarget() {
+      const p = state.profile;
+      const base = p.sex === "female" ? p.startWeight * 0.95 : p.startWeight * 1.05;
+      return Math.round(Math.min(155, Math.max(95, base)));
+    }
+
+    function equipment() {
+      return { ...defaultState.profile.equipment, ...(state.profile.equipment || {}) };
+    }
+
+    function equipmentText() {
+      const e = equipment();
+      const items = [];
+      if (e.dumbbells) items.push(`dumbbell ${Number(e.dumbbellWeight || 0)} kg`);
+      if (e.kettlebell) items.push(`kettlebell ${Number(e.kettlebellWeight || 0)} kg`);
+      if (e.bench) items.push("bench");
+      if (e.bands) items.push("resistance band");
+      return items.length ? items.join(", ") : "tanpa alat";
+    }
+
+    function programProfile() {
+      const score = bmi();
+      const weeklyLoss = targetLossKg() / 12;
+      const limitations = (state.profile.limitations || "").toLowerCase();
+      const jointCaution = score >= 35 || limitations.includes("lutut") || limitations.includes("knee") || limitations.includes("punggung") || limitations.includes("back");
+      const severeCaution = score >= 40;
+      const aggressiveTarget = weeklyLoss > 0.9;
+      return {
+        score,
+        jointCaution,
+        severeCaution,
+        aggressiveTarget,
+        style: severeCaution
+          ? "Rendah benturan, support bench, tanpa lompat"
+          : jointCaution
+            ? "Rendah benturan dengan opsi support"
+            : aggressiveTarget
+              ? "Moderasi volume karena target turun cukup agresif"
+              : "Standar bertahap"
+      };
+    }
+
+    function adjustedPhase(basePhase) {
+      const p = programProfile();
+      const phase = { ...basePhase };
+      if (p.severeCaution) {
+        phase.rest = phase.rest === "60 detik" ? "75 detik" : phase.rest;
+        phase.finisher = phase.finisher.replace("Step-up/reverse lunge ekstra 1 set hanya bila lutut aman.", "Tidak perlu tambahan kaki. Prioritaskan jalan ringan dan teknik.");
+      }
+      if (p.aggressiveTarget && !p.severeCaution) {
+        phase.finisher = `${phase.finisher} Jika energi turun karena defisit kalori, lewati finisher.`;
+      }
+      return phase;
+    }
+
+    function buildWorkoutPlan() {
+      const e = equipment();
+      const p = programProfile();
+      const hasSeat = e.bench;
+      const dumbbellLabel = e.dumbbells ? `dumbbell ${Number(e.dumbbellWeight || 0)} kg` : "beban ringan";
+      const kettlebellLabel = e.kettlebell ? `kettlebell ${Number(e.kettlebellWeight || 0)} kg` : "beban tubuh";
+
+      const squatA = hasSeat
+        ? ["Sit-to-stand dari bench", e.kettlebell ? `Jika teknik aman, pegang ${kettlebellLabel} di dada.` : e.dumbbells ? `Jika teknik aman, pegang ${dumbbellLabel} di dada.` : "Pakai berat badan dulu dan naikkan repetisi perlahan.", "main", "poster Latihan A"]
+        : ["Squat parsial ke kursi/meja kokoh", "Turun hanya sejauh lutut nyaman. Pegang meja untuk support bila perlu.", "main", "pengganti poster"];
+
+      const pressA = e.dumbbells && hasSeat
+        ? ["Dumbbell bench press", `Pakai 2 ${dumbbellLabel}. Gerak pelan, siku tidak terlalu melebar.`, "main", "poster Latihan A"]
+        : e.dumbbells
+          ? ["Dumbbell floor press", `Pakai 2 ${dumbbellLabel} sambil berbaring di lantai. Berhenti jika bahu tidak nyaman.`, "main", "pengganti poster"]
+          : hasSeat
+            ? ["Incline push-up di bench", "Semakin tinggi posisi tangan, semakin mudah. Jaga badan lurus.", "main", "poster Latihan B"]
+            : ["Wall push-up", "Pilih jarak kaki yang membuat repetisi terasa rapi, bukan maksimal.", "main", "pengganti poster"];
+
+      const rowA = e.dumbbells && hasSeat
+        ? ["One-arm dumbbell row", `Topang tangan di bench dan tarik ${dumbbellLabel} ke samping rusuk.`, "main", "poster Latihan A"]
+        : e.dumbbells
+          ? ["Supported dumbbell row", `Satu tangan bertumpu di paha/meja kokoh, tarik ${dumbbellLabel} ke rusuk.`, "main", "pengganti poster"]
+          : e.bands
+            ? ["Band row", "Tarik resistance band ke arah rusuk sambil dada tetap terbuka.", "main", "pengganti poster"]
+            : ["Prone back squeeze", "Telungkup atau berdiri membungkuk ringan, tarik siku ke belakang tanpa beban.", "main", "pengganti poster"];
+
+      const hingeA = e.kettlebell
+        ? ["Kettlebell deadlift", `Gunakan ${kettlebellLabel}. Pinggul mundur, punggung netral.`, "main", "poster Latihan A"]
+        : e.dumbbells
+          ? ["Dumbbell Romanian deadlift", `Pegang ${dumbbellLabel}, pinggul mundur, lutut sedikit tekuk.`, "main", "poster Latihan B"]
+          : ["Bodyweight hip hinge", "Latih pola pinggul mundur tanpa beban, tangan di paha.", "main", "pengganti poster"];
+
+      const shoulderA = e.dumbbells && hasSeat
+        ? ["Seated dumbbell shoulder press", `Pakai ${dumbbellLabel}. Ganti lateral raise bila bahu tidak nyaman.`, "accessory", "poster Latihan A"]
+        : e.dumbbells
+          ? ["Dumbbell lateral raise", `Pakai ${dumbbellLabel} atau hanya satu dumbbell bergantian bila terlalu berat.`, "accessory", "pengganti poster"]
+          : e.bands
+            ? ["Band shoulder press", "Tekan band ke atas hanya bila bahu nyaman.", "accessory", "pengganti poster"]
+            : ["Wall slide", "Gerakkan lengan di dinding, fokus kontrol bahu.", "accessory", "pengganti poster"];
+
+      const coreA = hasSeat && p.severeCaution
+        ? ["Incline plank di bench", "Jaga napas tetap teratur. Ini lebih ramah daripada plank lantai.", "core", "poster Latihan A"]
+        : hasSeat
+          ? ["Incline plank di bench", "Jaga napas tetap teratur.", "core", "poster Latihan A"]
+          : ["Dead bug", "Pelan, punggung bawah stabil.", "core", "poster Latihan B"];
+
+      const stepB = p.severeCaution || !hasSeat
+        ? ["Supported march / reverse lunge pendek", "Pegang meja/kursi kokoh. Hindari step-up tinggi sampai lutut dan napas lebih siap.", "main", "pengganti poster"]
+        : ["Step-up rendah ke platform stabil", "Kalau bench terlalu tinggi atau licin, ganti reverse lunge pendek sambil berpegangan.", "main", "poster Latihan B"];
+
+      const pushB = hasSeat
+        ? ["Incline push-up di bench", "Atur kemiringan agar tetap rapi.", "main", "poster Latihan B"]
+        : ["Wall push-up", "Jaga badan lurus dan bahu tidak naik ke telinga.", "main", "pengganti poster"];
+
+      const squatB = e.kettlebell && hasSeat
+        ? ["Kettlebell goblet squat ke bench", `Gunakan ${kettlebellLabel}. Turun sampai bokong menyentuh bench, lalu berdiri lagi.`, "main", "poster Latihan B"]
+        : e.dumbbells && hasSeat
+          ? ["Dumbbell goblet squat ke bench", `Pegang ${dumbbellLabel} di dada. Turun ke bench dengan kontrol.`, "main", "pengganti poster"]
+          : hasSeat
+            ? ["Bodyweight squat ke bench", "Duduk ringan ke bench, berdiri lagi. Tambah repetisi sebelum tambah beban.", "main", "poster Latihan B"]
+            : ["Supported squat parsial", "Pegang support dan turun sejauh nyaman.", "main", "pengganti poster"];
+
+      const hingeB = e.dumbbells
+        ? ["Dumbbell Romanian deadlift", `Pegang ${dumbbellLabel}, pinggul mundur, lutut sedikit tekuk.`, "main", "poster Latihan B"]
+        : e.kettlebell
+          ? ["Kettlebell deadlift", `Gunakan ${kettlebellLabel}, fokus pinggul mundur.`, "main", "poster Latihan A"]
+          : ["Glute bridge", "Tekan tumit ke lantai, angkat pinggul dengan kontrol.", "main", "pengganti poster"];
+
+      const armsB = e.dumbbells
+        ? ["Dumbbell curl + overhead triceps extension", `Pakai ${dumbbellLabel}. Kontrol, jangan diayun.`, "accessory", "poster Latihan B"]
+        : e.bands
+          ? ["Band curl + band triceps pressdown", "Jaga siku tetap dekat badan.", "accessory", "pengganti poster"]
+          : ["Wall push-up ekstra ringan", "Pakai sebagai aksesori dorong ringan.", "accessory", "pengganti poster"];
+
+      const coreB = ["Dead bug", "Pelan, punggung bawah stabil.", "core", "poster Latihan B"];
+
+      return {
+        A: [squatA, pressA, rowA, hingeA, shoulderA, coreA],
+        B: [stepB, pushB, squatB, hingeB, armsB, coreB]
+      };
+    }
+
+    function bmi(weight = state.profile.startWeight) {
+      const meters = state.profile.height / 100;
+      return weight / (meters * meters);
+    }
+
+    function bmiCategory(score) {
+      if (score < 18.5) return "berat badan rendah";
+      if (score < 25) return "normal";
+      if (score < 30) return "overweight";
+      if (score < 35) return "obesitas kelas 1";
+      if (score < 40) return "obesitas kelas 2";
+      return "obesitas kelas 3";
+    }
+
+    function estimateTdee() {
+      const p = state.profile;
+      const base = p.sex === "male"
+        ? 10 * p.startWeight + 6.25 * p.height - 5 * p.age + 5
+        : 10 * p.startWeight + 6.25 * p.height - 5 * p.age - 161;
+      const factor = p.activity === "moderate" ? 1.45 : p.activity === "light" ? 1.32 : 1.2;
+      return Math.round(base * factor);
+    }
+
+    function currentWeight() {
+      const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
+      return sorted.length ? sorted[sorted.length - 1].value : state.profile.startWeight;
+    }
+
+    function getLatestCheckin() {
+      return [...state.checkins].sort((a, b) => b.week - a.week)[0];
+    }
+
+    function currentWeek() {
+      const latest = getLatestCheckin();
+      if (latest) return Math.min(12, latest.week + 1);
+      return state.selectedWeek || 1;
+    }
+
+    function recommendationFor(input) {
+      const previous = state.checkins
+        .filter(item => item.week < input.week)
+        .sort((a, b) => b.week - a.week)[0];
+      const baseline = previous ? previous.avgWeight : state.profile.startWeight;
+      const change = Number((input.avgWeight - baseline).toFixed(1));
+      const workouts = Number(input.workoutsDone);
+      const walks = Number(input.walksDone);
+      const hunger = Number(input.hunger);
+      const energy = Number(input.energy);
+      const pain = Number(input.pain);
+      const sleep = Number(input.sleep);
+      let calorieDelta = 0;
+      let walkAdvice = "Pertahankan jalan kaki sesuai jadwal minggu ini.";
+      let trainingAdvice = `Pertahankan latihan A/B pada ${trainingDaysText()}.`;
+      let nutritionAdvice = "Jaga protein 120-150 g/hari dan isi setengah piring dengan sayur.";
+      const flags = [];
+
+      if (pain >= 2) {
+        trainingAdvice = "Turunkan latihan kaki ke 2 set, hindari step-up, pakai sit-to-stand dan deadlift ringan. Bila nyeri tajam, hentikan gerakan pemicu.";
+        flags.push("Nyeri mengganggu lebih penting daripada mengejar volume.");
+      }
+
+      if (change <= -1.2 && (hunger >= 4 || energy <= 2)) {
+        calorieDelta = 150;
+        nutritionAdvice = "Penurunan cepat disertai lapar/energi turun. Tambah 100-150 kkal dari protein atau karbo kompleks.";
+      } else if (change > -0.3 && workouts >= 2 && walks >= 4 && hunger <= 3) {
+        calorieDelta = -150;
+        nutritionAdvice = "Kepatuhan cukup baik tapi berat belum bergerak. Kurangi 100-150 kkal/hari atau rapikan minuman manis/camilan.";
+      } else if (change > -0.3 && (workouts < 2 || walks < 4)) {
+        walkAdvice = "Jangan potong kalori dulu. Naikkan kepatuhan: minimal 2 latihan dan 4 hari jalan kaki minggu depan.";
+        nutritionAdvice = "Fokus konsistensi makan dulu: 1 sumber protein tiap makan dan batasi gorengan/minuman manis.";
+      } else if (change < -1.5) {
+        calorieDelta = 100;
+        nutritionAdvice = "Turunnya cukup cepat. Pastikan tidak mengorbankan protein, tidur, dan energi latihan.";
+      }
+
+      if (walks < 4 && pain < 2) {
+        walkAdvice = "Tambah jalan kaki pendek setelah makan 10 menit, 4 hari minggu depan.";
+      }
+
+      if (workouts < 2) {
+        trainingAdvice = "Pakai versi minimal: 2 latihan full-body saja. Menang dulu di konsistensi.";
+      }
+
+      if (sleep <= 2) {
+        flags.push("Tidur buruk bisa menahan progres lewat lapar, energi rendah, dan retensi air.");
+      }
+
+      const calorieFloor = state.profile.sex === "female" ? 1500 : 1700;
+      const adjustedCalories = Math.max(calorieFloor, Math.min(2300, state.calorieTarget + calorieDelta));
+      const trendText = change < 0 ? `turun ${Math.abs(change)} kg` : change > 0 ? `naik ${change} kg` : "stabil";
+      const summary = `Dari pembanding terakhir, rata-rata berat ${trendText}. Target kalori minggu depan: sekitar ${adjustedCalories} kkal/hari.`;
+
+      return {
+        summary,
+        calorieTarget: adjustedCalories,
+        nutritionAdvice,
+        walkAdvice,
+        trainingAdvice,
+        flags
+      };
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderDashboard();
+      renderWorkout();
+      renderTracker();
+      renderCheckin();
+    }
+
+    function renderProfile() {
+      const p = state.profile;
+      ["name", "sex", "age", "height", "startWeight", "targetWeight", "activity", "foodStyle", "trainingTime", "limitations"].forEach(id => {
+        if ($(id)) $(id).value = p[id] ?? "";
+      });
+      const e = equipment();
+      $("hasDumbbells").checked = !!e.dumbbells;
+      $("hasKettlebell").checked = !!e.kettlebell;
+      $("hasBench").checked = !!e.bench;
+      $("hasBands").checked = !!e.bands;
+      $("dumbbellWeight").value = e.dumbbellWeight ?? 0;
+      $("kettlebellWeight").value = e.kettlebellWeight ?? 0;
+      document.querySelectorAll("#trainingDaysPicker input").forEach(input => {
+        input.checked = orderedTrainingDays().includes(Number(input.value));
+      });
+      const program = programProfile();
+      const score = bmi();
+      $("profileBmi").textContent = `${score.toFixed(1)} - ${bmiCategory(score)}`;
+      $("profileTdee").textContent = `${estimateTdee().toLocaleString("id-ID")} kkal/hari`;
+      $("profileDeficit").textContent = `${state.calorieTarget.toLocaleString("id-ID")} kkal/hari sebagai awal`;
+      $("profileTrainingDays").textContent = `${trainingDaysText()} (${p.trainingTime || "Fleksibel"})`;
+      $("profileEquipment").textContent = equipmentText();
+      $("profileProgramStyle").textContent = program.style;
+    }
+
+    function renderDashboard() {
+      const weight = currentWeight();
+      const week = currentWeek();
+      const phase = adjustedPhase(weekPhases[week - 1]);
+      $("metricWeight").textContent = formatKg(weight);
+      $("metricWeightNote").textContent = `Mulai dari ${formatKg(state.profile.startWeight)}`;
+      $("metricCalories").textContent = state.calorieTarget.toLocaleString("id-ID");
+      $("metricProtein").textContent = `${state.proteinTarget} g`;
+      $("metricWeek").textContent = week;
+      $("metricPhase").textContent = phase.title;
+      $("nutritionFocus").textContent = nutritionFocusText();
+      renderTodayPlan();
+      renderChart("miniChart", state.weights);
+
+      const latest = getLatestCheckin();
+      const box = $("latestRecommendation");
+      if (!latest) {
+        box.innerHTML = `<strong>Belum ada check-in.</strong><div>Isi check-in minggu pertama setelah 7 hari. Untuk sekarang, jalankan target ${state.calorieTarget.toLocaleString("id-ID")} kkal, protein sekitar ${state.proteinTarget} g, latihan beban pada ${trainingDaysText()}, dan jalan kaki ringan di sela harinya. Program memakai: ${equipmentText()}.</div>`;
+      } else {
+        box.innerHTML = `<strong>${latest.recommendation.summary}</strong><div>${latest.recommendation.nutritionAdvice}</div><div style="margin-top:8px">${latest.recommendation.walkAdvice}</div><div style="margin-top:8px">${latest.recommendation.trainingAdvice}</div>`;
+      }
+    }
+
+    function nutritionFocusText() {
+      const style = state.profile.foodStyle;
+      if (style === "warteg") return "Di warteg: pilih nasi setengah sampai satu porsi, ayam/ikan/telur/tahu-tempe, sayur bening/tumis secukupnya, dan batasi gorengan.";
+      if (style === "highprotein") return "Pakai pola praktis: telur, ayam, ikan, tahu, tempe, yogurt plain, atau protein shake bila cocok. Targetkan protein di tiap makan.";
+      return "Menu Indonesia sederhana: nasi terukur, protein jelas, sayur banyak, minuman tanpa gula. Camilan dibuat terencana, bukan otomatis.";
+    }
+
+    function renderTodayPlan() {
+      const day = new Date().getDay();
+      const type = workoutTypeForDay(day);
+      const phase = adjustedPhase(weekPhases[currentWeek() - 1]);
+      const title = type ? `Latihan Beban ${type}` : day === 0 ? "Istirahat dan check-in" : "Jalan kaki";
+      const detail = type
+        ? `Jadwal beban kamu hari ini (${state.profile.trainingTime || "fleksibel"}). Target utama: ${phase.main}, istirahat ${phase.rest}.`
+        : day === 0
+          ? "Kalau tidak ada jadwal beban hari ini, timbang rata-rata mingguan dan siapkan check-in."
+          : `Jalan kaki ${phase.walk}, intensitas masih bisa bicara.`;
+      $("todayPlan").innerHTML = `
+        <div class="exercise"><div><b>${title}</b><span>${detail}</span></div><span class="tag">${phase.walk}</span></div>
+        <div class="exercise"><div><b>Target makan</b><span>${state.calorieTarget.toLocaleString("id-ID")} kkal dan protein ${state.proteinTarget} g.</span></div><span class="tag">Hari ini</span></div>
+        <div class="exercise"><div><b>Minimum menang</b><span>Kalau hari kacau, cukup jalan 10 menit dan makan protein di 2 waktu makan.</span></div><span class="tag warn">Anti gagal</span></div>
+      `;
+    }
+
+    function exercisePrescription(exercise, phase) {
+      const category = exercise[2] || "main";
+      if (category === "core") return phase.core;
+      if (category === "accessory") return phase.accessory;
+      return phase.main;
+    }
+
+    function renderExerciseCard(exercise, index, phase) {
+      const prescription = exercisePrescription(exercise, phase);
+      const visualRef = exercise[3] || "panduan visual";
+      return `<div class="exercise">
+        <div>
+          <b>${index + 1}. ${exercise[0]}</b>
+          <span>${prescription}. Tempo: ${phase.tempo}. Istirahat: ${phase.rest}. ${exercise[1]} ${visualRef.includes("poster") ? `Lihat nomor ${index + 1} di ${visualRef}.` : "Ini variasi pengganti karena profil atau alat berbeda dari poster."}</span>
+        </div>
+        <span class="tag">${prescription.split(" x ")[0]}</span>
+      </div>`;
+    }
+
+    function renderWorkout() {
+      $("workoutTabs").innerHTML = weekPhases.map((week, index) => `
+        <button class="chip ${state.selectedWeek === index + 1 ? "active" : ""}" data-week="${index + 1}">Minggu ${index + 1}</button>
+      `).join("");
+      document.querySelectorAll("[data-week]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.selectedWeek = Number(button.dataset.week);
+          saveState();
+          renderWorkout();
+        });
+      });
+
+      const phase = adjustedPhase(weekPhases[state.selectedWeek - 1]);
+      const plan = buildWorkoutPlan();
+      $("workoutSummary").textContent = `Program menyesuaikan profil, target berat, jadwal, dan alat tersedia: ${equipmentText()}. Gaya program: ${programProfile().style}.`;
+      $("weekTitle").textContent = `Minggu ${state.selectedWeek}: ${phase.title}`;
+      $("weekGoal").textContent = `${phase.goal} Jadwal beban: ${trainingDaysText()}. Target 12 minggu: turun sekitar ${targetLossKg()} kg.`;
+      $("weekProgression").innerHTML = `
+        <div class="exercise"><div><b>Gerakan utama</b><span>${phase.main}. Tempo ${phase.tempo}, istirahat ${phase.rest}.</span></div><span class="tag">${phase.sets}</span></div>
+        <div class="exercise"><div><b>Aksesori dan core</b><span>Aksesori: ${phase.accessory}. Core: ${phase.core}.</span></div><span class="tag">Kontrol</span></div>
+        <div class="exercise"><div><b>Jalan dan finisher</b><span>Jalan: ${phase.walk}. ${phase.finisher}</span></div><span class="tag warn">Minggu ${state.selectedWeek}</span></div>
+      `;
+      const schedule = dayOrder.map(day => {
+        const type = workoutTypeForDay(day);
+        if (type) return { day: dayNames[day], text: `Latihan Beban ${type} (${state.profile.trainingTime || "fleksibel"}): ${phase.main}. Jalan ringan opsional ${phase.walk}`, tag: phase.sets };
+        if (day === 0) return { day: dayNames[day], text: "Istirahat, timbang rata-rata, dan check-in mingguan", tag: "Pulih" };
+        return { day: dayNames[day], text: `Jalan kaki ${phase.walk} atau mobilitas ringan`, tag: "Jalan" };
+      });
+      $("weekSchedule").innerHTML = schedule.map(item => `<div class="exercise"><div><b>${item.day}</b><span>${item.text}</span></div><span class="tag">${item.tag}</span></div>`).join("");
+      $("workoutA").innerHTML = plan.A.map((item, index) => renderExerciseCard(item, index, phase)).join("");
+      $("workoutB").innerHTML = plan.B.map((item, index) => renderExerciseCard(item, index, phase)).join("");
+    }
+
+    function renderTracker() {
+      $("weightDate").value = new Date().toISOString().slice(0, 10);
+      renderChart("weightChart", state.weights);
+      const sorted = [...state.weights].sort((a, b) => b.date.localeCompare(a.date));
+      $("weightRows").innerHTML = sorted.length ? sorted.map((row, index) => {
+        const previous = [...state.weights].sort((a, b) => a.date.localeCompare(b.date)).find(item => item.date < row.date);
+        const delta = previous ? `${(row.value - previous.value).toFixed(1)} kg` : "-";
+        return `<tr>
+          <td>${row.date}</td>
+          <td>${formatKg(row.value)}</td>
+          <td>${delta}</td>
+          <td>${row.note || ""}</td>
+          <td><button class="button danger" data-delete-weight="${row.date}">Hapus</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="5" class="empty">Belum ada catatan.</td></tr>`;
+      document.querySelectorAll("[data-delete-weight]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.weights = state.weights.filter(item => item.date !== button.dataset.deleteWeight);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderCheckin() {
+      $("checkWeek").innerHTML = Array.from({ length: 12 }, (_, index) => `<option value="${index + 1}">Minggu ${index + 1}</option>`).join("");
+      $("checkWeek").value = currentWeek();
+      $("avgWeight").value = currentWeight();
+      updateCheckinRecommendation();
+
+      const sorted = [...state.checkins].sort((a, b) => b.week - a.week);
+      $("checkinRows").innerHTML = sorted.length ? sorted.map(row => `<tr>
+        <td>Minggu ${row.week}</td>
+        <td>${formatKg(row.avgWeight)}</td>
+        <td>${row.workoutsDone}/3 latihan, jalan ${walkLabel(row.walksDone)}</td>
+        <td>${row.recommendation.summary}</td>
+        <td><button class="button danger" data-delete-checkin="${row.week}">Hapus</button></td>
+      </tr>`).join("") : `<tr><td colspan="5" class="empty">Belum ada check-in.</td></tr>`;
+      document.querySelectorAll("[data-delete-checkin]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.checkins = state.checkins.filter(item => item.week !== Number(button.dataset.deleteCheckin));
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function collectCheckinForm() {
+      return {
+        week: Number($("checkWeek").value),
+        avgWeight: Number($("avgWeight").value || currentWeight()),
+        workoutsDone: Number($("workoutsDone").value),
+        walksDone: Number($("walksDone").value),
+        hunger: Number($("hunger").value),
+        energy: Number($("energy").value),
+        pain: Number($("pain").value),
+        sleep: Number($("sleep").value)
+      };
+    }
+
+    function updateCheckinRecommendation() {
+      const sample = collectCheckinForm();
+      const rec = recommendationFor(sample);
+      $("checkinRecommendation").innerHTML = `<strong>${rec.summary}</strong><div>${rec.nutritionAdvice}</div><div style="margin-top:8px">${rec.walkAdvice}</div><div style="margin-top:8px">${rec.trainingAdvice}</div>${rec.flags.length ? `<ul>${rec.flags.map(flag => `<li>${flag}</li>`).join("")}</ul>` : ""}`;
+    }
+
+    function walkLabel(value) {
+      if (Number(value) >= 6) return "6-7 hari";
+      if (Number(value) >= 4) return "4-5 hari";
+      if (Number(value) >= 2) return "2-3 hari";
+      return "0-1 hari";
+    }
+
+    function renderChart(targetId, rows) {
+      const el = $(targetId);
+      const sorted = [...rows].sort((a, b) => a.date.localeCompare(b.date));
+      if (sorted.length < 2) {
+        el.innerHTML = `<div class="empty">Butuh minimal 2 catatan untuk menampilkan grafik.</div>`;
+        return;
+      }
+
+      const width = 900;
+      const height = 260;
+      const pad = 34;
+      const values = sorted.map(row => row.value);
+      const min = Math.min(...values) - 1;
+      const max = Math.max(...values) + 1;
+      const points = sorted.map((row, index) => {
+        const x = pad + (index / Math.max(1, sorted.length - 1)) * (width - pad * 2);
+        const y = height - pad - ((row.value - min) / (max - min || 1)) * (height - pad * 2);
+        return { x, y, row };
+      });
+      const path = points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
+      const target = state.profile.targetWeight;
+      const targetY = height - pad - ((target - min) / (max - min || 1)) * (height - pad * 2);
+      el.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" width="100%" height="260" role="img" aria-label="Grafik berat badan">
+          <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${height - pad}" stroke="#dce2e8"/>
+          <line x1="${pad}" y1="${height - pad}" x2="${width - pad}" y2="${height - pad}" stroke="#dce2e8"/>
+          <line x1="${pad}" y1="${targetY}" x2="${width - pad}" y2="${targetY}" stroke="#1b8f69" stroke-dasharray="6 6"/>
+          <text x="${width - pad - 120}" y="${targetY - 7}" fill="#1b8f69" font-size="13">Target ${formatKg(target)}</text>
+          <path d="${path}" fill="none" stroke="#246bfe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          ${points.map(point => `<circle cx="${point.x}" cy="${point.y}" r="5" fill="#246bfe"><title>${point.row.date}: ${formatKg(point.row.value)}</title></circle>`).join("")}
+          <text x="${pad}" y="22" fill="#67727e" font-size="13">${formatKg(max)}</text>
+          <text x="${pad}" y="${height - 8}" fill="#67727e" font-size="13">${formatKg(min)}</text>
+        </svg>
+      `;
+    }
+
+    document.querySelectorAll(".nav-button, [data-jump]").forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.section || button.dataset.jump;
+        document.querySelectorAll(".section").forEach(section => section.classList.toggle("active", section.id === target));
+        document.querySelectorAll(".nav-button").forEach(nav => nav.classList.toggle("active", nav.dataset.section === target));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    $("saveProfile").addEventListener("click", () => {
+      const p = state.profile;
+      const oldStartWeight = p.startWeight;
+      ["name", "sex", "activity", "foodStyle", "trainingTime", "limitations"].forEach(id => p[id] = $(id).value);
+      ["age", "height", "startWeight", "targetWeight"].forEach(id => p[id] = Number($(id).value));
+      const selectedDays = [...document.querySelectorAll("#trainingDaysPicker input:checked")].map(input => Number(input.value));
+      p.trainingDays = selectedDays.length ? selectedDays : [3, 5, 0];
+      p.equipment = {
+        dumbbells: $("hasDumbbells").checked,
+        kettlebell: $("hasKettlebell").checked,
+        bench: $("hasBench").checked,
+        bands: $("hasBands").checked,
+        dumbbellWeight: Number($("dumbbellWeight").value || 0),
+        kettlebellWeight: Number($("kettlebellWeight").value || 0)
+      };
+      state.calorieTarget = personalizedCalorieTarget();
+      state.proteinTarget = personalizedProteinTarget();
+      if (!state.weights.length) {
+        state.weights.push({ date: new Date().toISOString().slice(0, 10), value: p.startWeight, note: "Mulai program" });
+      } else if (state.weights.length === 1 && state.weights[0].note === "Mulai program" && Number(state.weights[0].value) === Number(oldStartWeight)) {
+        state.weights[0].value = p.startWeight;
+      }
+      saveState();
+      renderAll();
+    });
+
+    $("addWeight").addEventListener("click", () => {
+      const date = $("weightDate").value;
+      const value = Number($("weightValue").value);
+      if (!date || !value) return;
+      state.weights = state.weights.filter(item => item.date !== date);
+      state.weights.push({ date, value, note: $("weightNote").value.trim() });
+      saveState();
+      $("weightValue").value = "";
+      $("weightNote").value = "";
+      renderAll();
+    });
+
+    ["checkWeek", "avgWeight", "workoutsDone", "walksDone", "hunger", "energy", "pain", "sleep"].forEach(id => {
+      $(id).addEventListener("input", updateCheckinRecommendation);
+    });
+
+    $("saveCheckin").addEventListener("click", () => {
+      const input = { ...collectCheckinForm(), notes: $("checkNotes").value.trim() };
+      if (!input.week || !input.avgWeight) return;
+      input.recommendation = recommendationFor(input);
+      state.calorieTarget = input.recommendation.calorieTarget;
+      state.checkins = state.checkins.filter(item => item.week !== input.week);
+      state.checkins.push(input);
+      state.selectedWeek = Math.min(12, input.week + 1);
+      saveState();
+      $("checkNotes").value = "";
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
